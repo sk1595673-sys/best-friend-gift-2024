@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Exclusive Gift for Best Friend with Impressive Animated Heart</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #1a0a2a 0%, #3b1f5a 70%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f0e6f6;
+  }
+
+  /* Sparkle background */
+  .sparkles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 0;
+  }
+  .sparkle {
+    position: absolute;
+    background: radial-gradient(white, rgba(255,255,255,0));
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: sparkleAnim linear infinite;
+  }
+
+  @keyframes sparkleAnim {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 0.2;
+    }
+    100% {
+      transform: translateY(100vh) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  /* Card container */
+  .card {
+    position: relative;
+    background: linear-gradient(145deg, #4b2e83, #6a3fb8);
+    border-radius: 40px;
+    padding: 50px 40px 60px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow:
+      0 0 30px #9c27b0,
+      inset 0 0 40px #7b1fa2;
+    text-align: center;
+    z-index: 10;
+  }
+
+  /* Gift box 3D */
+  .gift-box {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 40px;
+    position: relative;
+    perspective: 900px;
+    cursor: pointer;
+  }
+
+  .box {
+    width: 160px;
+    height: 160px;
+    background: linear-gradient(135deg, #9c27b0, #6a1b9a);
+    border-radius: 30px;
+    box-shadow:
+      inset 0 0 25px #ce93d8,
+      0 15px 30px rgba(156, 39, 176, 0.7);
+    position: relative;
+    transform-style: preserve-3d;
+    animation: slowSway 4s ease-in-out infinite;
+    transition: transform 0.3s ease;
+  }
+
+  .ribbon-horizontal, .ribbon-vertical {
+    position: absolute;
+    background: linear-gradient(90deg, #e040fb, #ba68c8);
+    box-shadow: 0 0 20px #e040fb;
+    border-radius: 20px;
+    z-index: 2;
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  .ribbon-horizontal {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 30px;
+    transform: translateY(-50%);
+  }
+
+  .ribbon-vertical {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 30px;
+    transform: translateX(-50%);
+    animation-delay: 1.5s;
+  }
+
+  .bow {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    width: 70px;
+    height: 35px;
+    background: linear-gradient(135deg, #e040fb, #ba68c8);
+    border-radius: 40px 40px 0 0;
+    box-shadow: 0 0 30px #e040fb;
+    transform: translateX(-50%);
+    animation: bowBounce 3s ease-in-out infinite;
+    z-index: 3;
+  }
+
+  /* Message */
+  .message {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #f3e5f5;
+    min-height: 140px;
+    margin-bottom: 35px;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(40px);
+    animation-fill-mode: forwards;
+  }
+  .message.show {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  /* Button */
+  button {
+    background: linear-gradient(45deg, #ce93d8, #ba68c8);
+    border: none;
+    color: #4a148c;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 16px 50px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow:
+      0 8px 30px rgba(186, 104, 200, 0.7);
+    transition: background 0.4s ease, transform 0.25s ease;
+    user-select: none;
+  }
+  button:hover {
+    background: linear-gradient(45deg, #ba68c8, #ce93d8);
+    transform: scale(1.1);
+  }
+  button:active {
+    transform: scale(0.95);
+  }
+
+  /* Surprise */
+  .surprise-text {
+    font-size: 1.3rem;
+    color: #e1bee7;
+    line-height: 1.6;
+    margin-top: 20px;
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  /* Animated Heart Container */
+  .heart-container {
+    margin: 0 auto 30px;
+    width: 180px;
+    height: 180px;
+    position: relative;
+    animation: heartPop 1s ease forwards;
+  }
+  @keyframes heartPop {
+    0% {
+      opacity: 0;
+      transform: scale(0.5) rotate(-15deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  /* Heart SVG animation */
+  .heart {
+    fill: url(#grad1);
+    stroke: #c2185b;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 6px #f48fb1);
+    transform-origin: center;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  /* Heart shine animation */
+  .shine {
+    fill: white;
+    opacity: 0.6;
+    filter: blur(2px);
+    animation: shineMove 2.5s linear infinite;
+  }
+
+  @keyframes shineMove {
+    0% {
+      transform: translateX(-50px) translateY(-50px) rotate(45deg);
+      opacity: 0.6;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(150px) translateY(150px) rotate(45deg);
+      opacity: 0;
+    }
+  }
+
+  /* Animations */
+  @keyframes slowSway {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-7deg); }
+    75% { transform: rotate(7deg); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px #e040fb; }
+    50% { box-shadow: 0 0 40px #e040fb; }
+  }
+  @keyframes bowBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  /* Confetti container */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1000;
+  }
+  .confetti {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: #e040fb;
+    opacity: 0.9;
+    border-radius: 3px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(700px) rotate(360deg);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="sparkles" aria-hidden="true"></div>
+
+<div class="card" role="main" aria-label="Exclusive gift for best friend">
+  <div class="gift-box" id="giftBox" tabindex="0" aria-label="3D animated gift box">
+    <div class="box"></div>
+    <div class="ribbon-horizontal"></div>
+    <div class="ribbon-vertical"></div>
+    <div class="bow"></div>
+  </div>
+  <div class="message show" id="message" aria-live="polite">
+    Hey bestie! Kuch exclusive tumhare liye hai. Next pe click karo! 💖
+  </div>
+  <button id="nextBtn" aria-label="Next message button">Next</button>
+</div>
+
+<div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+
+<script>
+  // Sparkles background generation
+  const sparklesContainer = document.querySelector('.sparkles');
+  const sparkleCount = 60;
+  for(let i=0; i<sparkleCount; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    sparkle.style.width = sparkle.style.height = (2 + Math.random()*3) + 'px';
+    sparkle.style.top = Math.random() * 100 + 'vh';
+    sparkle.style.left = Math.random() * 100 + 'vw';
+    sparkle.style.animationDuration = (3 + Math.random()*3) + 's';
+    sparkle.style.animationDelay = (Math.random()*5) + 's';
+    sparklesContainer.appendChild(sparkle);
+  }
+
+  const messages = [
+    "Tu meri life ki sabse exclusive dost hai, seriously! 😍",
+    "Teri smile se mera din chamak jaata hai. 😊",
+    "Teri kindness sabko feel hoti hai, tu ekdum royal hai! 💕",
+    "Tere bina life adhoori lagti hai, tu meri strength hai! 💪",
+    "Har moment jo humne saath bitaya, woh priceless hai! 🥰",
+    "Aaj ka din sirf tere liye, chill kar aur enjoy kar! 🎉",
+    "Teri dosti mere liye sabse bada gift hai! 🎁",
+    "Ab ready ho ja ek super exclusive surprise ke liye... 🎀"
+  ];
+
+  const surpriseMessage = "Yeh raha tera exclusive surprise! Dil se virtual hugs aur loads of love! 💝 Tu best hai! 🎀";
+
+  let step = 0;
+  const messageEl = document.getElementById('message');
+  const btn = document.getElementById('nextBtn');
+  const giftBox = document.getElementById('giftBox');
+  const box = giftBox.querySelector('.box');
+  const confettiContainer = document.getElementById('confettiContainer');
+
+  function showMessage(text) {
+    messageEl.classList.remove('show');
+    setTimeout(() => {
+      messageEl.textContent = text;
+      messageEl.classList.add('show');
+    }, 300);
+  }
+
+  function createConfetti() {
+    const colors = ['#e040fb', '#ba68c8', '#ce93d8', '#f3e5f5', '#9c27b0'];
+    for(let i=0; i<40; i++) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.top = -20 + 'px';
+      confetti.style.width = confetti.style.height = (6 + Math.random() * 8) + 'px';
+      confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+      confetti.style.animationDelay = (Math.random() * 2) + 's';
+      confettiContainer.appendChild(confetti);
+
+      confetti.addEventListener('animationend', () => {
+        confetti.remove();
+      });
+    }
+  }
+
+  btn.addEventListener('click', () => {
+    if(step < messages.length){
+      showMessage(messages[step]);
+      step++;
+      if(step === messages.length){
+        btn.textContent = "Surprise Dekho!";
+        btn.style.background = "linear-gradient(45deg, #e040fb, #ba68c8)";
+        btn.style.boxShadow = "0 8px 30px rgba(224, 64, 251, 0.7)";
+      }
+    } else {
+      // Surprise reveal animation
+      box.style.transition = 'transform 1s ease, opacity 1s ease';
+      box.style.transform = 'scale(0) rotateY(720deg)';
+      box.style.opacity = '0';
+      btn.style.display = 'none';
+      showMessage('');
+      setTimeout(() => {
+        // Show animated heart surprise with confetti
+        messageEl.innerHTML = `
+          <div class="heart-container" aria-label="Animated heart">
+            <svg class="heart" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="false" focusable="false" >
+              <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#ff5f6d;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#ffc371;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+              <path d="M471.701,73.333c-54.4-46.933-136-38.4-186.667,13.333L256,115.2l-29.034-28.533
+                c-50.667-51.733-132.267-60.267-186.667-13.333c-62.4,53.867-66.4,149.333-9.6,207.467l193.067,199.467
+                c12.8,13.867,33.067,13.867,45.867,0l193.067-199.467C538.101,222.667,534.101,127.2,471.701,73.333z" />
+              <circle class="shine" cx="150" cy="150" r="40" />
+            </svg>
+          </div>
+          <div class="surprise-text">${surpriseMessage}</div>
+        `;
+        createConfetti();
+      }, 1000);
+    }
+  });
+
+  // 3D tilt effect on gift box
+  giftBox.addEventListener('mousemove', e => {
+    const rect = giftBox.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width/2;
+    const y = e.clientY - rect.top - rect.height/2;
+    const rotateX = (-y / (rect.height/2)) * 12;
+    const rotateY = (x / (rect.width/2)) * 12;
+    box.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+  giftBox.addEventListener('mouseleave', () => {
+    box.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+</script>
+
+</body>
+</html>
